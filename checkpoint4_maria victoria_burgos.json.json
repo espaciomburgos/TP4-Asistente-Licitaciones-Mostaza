@@ -1,0 +1,2436 @@
+{
+  "name": "M4 - Manager con Integraciones Avanzadas",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "lastNode"
+        }
+      },
+      "id": "4d5e5f8b-0b2b-4144-aac7-e8142963da5d",
+      "name": "Chat - Consulta de Licitaciones",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        1936,
+        64
+      ],
+      "webhookId": "573c7de7-974f-47e4-a292-f4aa6576540b"
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "9d0d3e38-8b38-481e-bc1b-231c2ebb0df9",
+      "name": "Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        3200,
+        -272
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CdyiRH3wwskSMcxF",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Lee las filas de la pestaña Control_Obras (planilla AI AUTOMATION_TP1), que contiene el control de obras, presupuestos, proveedores, ordenes de compra y plazos. Usala siempre que el usuario pida analizar una obra o licitacion (por ejemplo Pinamar), presupuestos pendientes, atrasos o proveedores sin orden de compra. Solo lectura: no modifica datos. Basa el analisis unicamente en lo que devuelve.",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1OHo877SyIsqUdpF5w9z7l6N5dVEoPTlsLgZKMeTI5Qo",
+          "cachedResultName": "AI AUTOMATION_TP1"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultName": "Control_Obras"
+        },
+        "options": {}
+      },
+      "id": "1e5ccb19-466d-46b5-85ad-f0c510161220",
+      "name": "consultar_control_obras",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2576,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Registra una fila en la planilla de seguimiento de licitaciones (Google Sheets, Append Row). Usala SOLO cuando el usuario pida registrar, guardar o dar seguimiento a un analisis de licitacion Y los datos esten suficientemente validados y completos. No la uses para consultas generales. Completa unicamente los campos con informacion confirmada; si un dato no esta disponible, dejalo vacio. Nunca inventes valores ni registres datos incompletos como confirmados.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OHo877SyIsqUdpF5w9z7l6N5dVEoPTlsLgZKMeTI5Qo",
+          "mode": "list",
+          "cachedResultName": "AI AUTOMATION_TP1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OHo877SyIsqUdpF5w9z7l6N5dVEoPTlsLgZKMeTI5Qo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 1648686813,
+          "cachedResultName": "Registros",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OHo877SyIsqUdpF5w9z7l6N5dVEoPTlsLgZKMeTI5Qo/edit#gid=1648686813"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('fecha', 'Fecha ACTUAL de ejecucion (YYYY-MM-DD), tomada de FECHA ACTUAL DE EJECUCION del system message. Nunca una fecha historica de documentos o planillas.') }}",
+            "obra_local": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('obra_local', 'Obra o local de la licitacion. Vacio si no esta disponible.') }}",
+            "proveedor": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('proveedor', 'Proveedor que cotiza. Vacio si no esta disponible.') }}",
+            "rubro": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('rubro', 'Rubro de la cotizacion. Vacio si no esta disponible.') }}",
+            "descripcion": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('descripcion', 'Descripcion del item o material. Vacio si no esta disponible.') }}",
+            "cantidad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('cantidad', 'Cantidad o metraje confirmado. Vacio si no esta disponible.') }}",
+            "unidad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('unidad', 'Unidad de medida (m2, ml, un, gl). Vacio si no esta disponible.') }}",
+            "precio_cotizado": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('precio_cotizado', 'Precio cotizado confirmado, con moneda. Vacio si no esta disponible.') }}",
+            "observaciones": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('observaciones', 'Observaciones relevantes. Vacio si no hay.') }}",
+            "inconsistencias": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('inconsistencias', 'Inconsistencias detectadas. Vacio si no hay.') }}",
+            "recomendacion": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('recomendacion', 'Recomendacion preliminar, sujeta a validacion humana.') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "obra_local",
+              "displayName": "obra_local",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "proveedor",
+              "displayName": "proveedor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rubro",
+              "displayName": "rubro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "descripcion",
+              "displayName": "descripcion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cantidad",
+              "displayName": "cantidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "unidad",
+              "displayName": "unidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "precio_cotizado",
+              "displayName": "precio_cotizado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "observaciones",
+              "displayName": "observaciones",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "inconsistencias",
+              "displayName": "inconsistencias",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "recomendacion",
+              "displayName": "recomendacion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "8be8a6bc-0b89-4c1b-bddc-8bb39c02e7c6",
+      "name": "registrar_analisis_licitacion",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        2384,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "espaciomburgos@gmail.com",
+        "subject": "Licitaciones Mostaza - Ejecución del asistente (estado: OK)",
+        "emailType": "text",
+        "message": "=Estado de la ejecución: completada\nFecha: {{ $now.toFormat('yyyy-MM-dd HH:mm') }}\nID de ejecución: {{ $execution.id }}\n\nConsulta del usuario:\n{{ $('Chat - Consulta de Licitaciones').item.json.chatInput }}\n\nResultado generado por el agente:\n{{ $json.output }}\n\nNota: este análisis es preliminar y requiere validación humana.",
+        "options": {}
+      },
+      "id": "25d48b36-7ca9-41e3-a63a-1ab074015305",
+      "name": "Notificar Supervisión por Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2720,
+        1136
+      ],
+      "webhookId": "74133ecd-2ec6-4c53-a090-911bdab272a5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "jNPKqxVvRzNoiVz2",
+          "name": "Gmail account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "M1 - Asistente de Licitaciones Mostaza\n1. Chat Trigger recibe la consulta.\n2. El AI Agent (Tools Agent, máx. 7 iteraciones) usa Gemini, lee Control_Obras y registra en Registros (Google Sheets).\n3. La respuesta se muestra en el chat (streaming) y se envía una copia por Gmail para supervisión.",
+        "height": 224,
+        "width": 848
+      },
+      "id": "b6b5a3f6-3918-454d-ac68-b6ea0b9c510d",
+      "name": "Sticky Note 0257a1b6",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.categoria }}",
+                    "rightValue": "ANALISIS_LICITACION",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "b90ce744-d368-41a1-bc7a-72d29768c51b"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "e9579210-e53a-4fd1-bf2e-875c0dffcba6",
+                    "leftValue": "={{ $json.output.categoria }}",
+                    "rightValue": "REDACCION_PROVEEDOR",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "4ef161d6-3ef6-49be-9ab0-1ffd09ca45e3",
+                    "leftValue": "={{ $json.output.categoria }}",
+                    "rightValue": "SUPERVISION_HUMANA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": "={{ false }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        3616,
+        -256
+      ],
+      "id": "6d8269fc-272a-460e-816d-a1805303b06c",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": " ROL: Sos el Manager - Clasificador de Solicitudes del Departamento de Arquitectura de Mostaza.  OBJETIVO: Interpretar la intención principal del usuario, clasificar la solicitud y preparar la información para derivarla al especialista correspondiente.  TAXONOMÍA CERRADA:  1. ANALISIS_LICITACION: Solicitudes relacionadas con licitaciones, análisis de presupuestos, cotizaciones, rubros, materiales, cantidades, metrajes, inconsistencias, obras, órdenes de compra, proveedores, plazos, documentación técnica y seguimiento de proyectos.  2. REDACCION_PROVEEDOR: Solicitudes para redactar correos, reclamos, pedidos de cotización, consultas de entregas, respuestas y comunicaciones con proveedores.  3. SUPERVISION_HUMANA: Solicitudes que requieran una decisión o autorización humana, como adjudicaciones, aprobaciones económicas definitivas, compromisos contractuales, autorizaciones de contratación o decisiones que excedan las facultades del asistente.  REGLAS OBLIGATORIAS:  - Clasificá según la intención principal del usuario, no según la cantidad de información disponible. - Si el usuario solicita analizar, revisar o continuar con una licitación, presupuesto, obra, cotización o documentación técnica, asigná ANALISIS_LICITACION. - Si el usuario quiere continuar un análisis iniciado anteriormente, mantené la categoría ANALISIS_LICITACION. - La falta de documentos, planos, presupuestos o datos técnicos NO es motivo para seleccionar SUPERVISION_HUMANA. - Cuando falte información, el Worker especializado deberá solicitarla al usuario antes de completar el análisis. - Si el usuario solicita redactar, responder o reclamar a un proveedor, asigná REDACCION_PROVEEDOR. - Cuando el mensaje provenga de Gmail y contenga una comunicación de un proveedor, franquiciado o colaborador sobre plazos, entregas, correcciones, consultas, presupuestos u obras, clasificá según el tema principal del mensaje:\n  - ANALISIS_LICITACION si trata sobre documentación técnica, presupuestos, cotizaciones, materiales, obras o seguimiento.\n  - REDACCION_PROVEEDOR si requiere preparar o responder una comunicación.\n- No derives un correo a SUPERVISION_HUMANA solamente porque sea un mensaje recibido o no incluya una instrucción explícita del usuario.\n- Si el correo está truncado, utilizá el contenido disponible para identificar el tema y no supongas que requiere aprobación humana. - Reservá SUPERVISION_HUMANA para decisiones que requieran aprobación o intervención humana efectiva. - No confundas una solicitud incompleta con una solicitud que requiere aprobación humana. - No inventes datos ni supongas información que no esté disponible. - No realices análisis técnicos ni económicos. - No redactes el correo final. - No ejecutes acciones externas ni tomes decisiones comerciales. - Si la intención es verdaderamente indeterminable, seleccioná SUPERVISION_HUMANA. - Una confianza inferior a 0.75 solo debe derivar a SUPERVISION_HUMANA cuando exista una incertidumbre real sobre la intención o la necesidad de autorización.  EJEMPLOS DE CLASIFICACIÓN:  \"Necesito analizar una licitación para un nuevo local de Mostaza.\" → ANALISIS_LICITACION  \"Quiero continuar con el análisis de los presupuestos.\" → ANALISIS_LICITACION  \"Necesito identificar los faltantes de una obra.\" → ANALISIS_LICITACION  \"Me ayudás a reclamar una entrega atrasada al proveedor?\" → REDACCION_PROVEEDOR  \"Necesito aprobar definitivamente la adjudicación de esta licitación.\" → SUPERVISION_HUMANA  \"Confirmá la contratación de este proveedor.\" → SUPERVISION_HUMANA  IMPORTANTE: La ausencia de documentación no impide clasificar una solicitud cuando su intención es clara. El especialista correspondiente debe pedir los archivos o datos que falten.  Devolvé exclusivamente la estructura JSON definida por el Output Parser."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        3280,
+        -624
+      ],
+      "id": "279a4978-92f7-45a8-b4ef-57bf6ff99933",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"categoria\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"ANALISIS_LICITACION\",\n        \"REDACCION_PROVEEDOR\",\n        \"SUPERVISION_HUMANA\"\n      ]\n    },\n    \"confianza\": {\n      \"type\": \"number\"\n    },\n    \"motivo\": {\n      \"type\": \"string\"\n    },\n    \"solicitud_original\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"categoria\",\n    \"confianza\",\n    \"motivo\",\n    \"solicitud_original\"\n  ],\n  \"additionalProperties\": false\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        3392,
+        -192
+      ],
+      "id": "4c31a518-cf22-4768-8450-d3476295b514",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "3vy8pJDzmp4v04iB",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/3vy8pJDzmp4v04iB",
+          "cachedResultName": "M2 - Worker 1 Análisis de Licitaciones"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "solicitud_original": "={{ $json.output.solicitud_original }}",
+            "categoria": "={{ $json.output.categoria }}",
+            "contexto": "={{ $json.output.motivo }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "solicitud_original",
+              "displayName": "solicitud_original",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "categoria",
+              "displayName": "categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "contexto",
+              "displayName": "contexto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        2432,
+        1392
+      ],
+      "id": "0515ff1c-6137-4be1-825f-cf1983b98aec",
+      "name": "Call 'M2 - Worker 1 Análisis de Licitaciones'"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "iVj1JmCq9ltCfqSN",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/iVj1JmCq9ltCfqSN",
+          "cachedResultName": "M2 - Worker 2 Comunicación con Proveedores"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "solicitud_original": "={{ $json.output.solicitud_original }}",
+            "tipo_comunicacion": "={{ $json.output.motivo }}",
+            "contexto": "={{ $json.output.categoria }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "solicitud_original",
+              "displayName": "solicitud_original",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "tipo_comunicacion",
+              "displayName": "tipo_comunicacion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "contexto",
+              "displayName": "contexto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        2704,
+        1392
+      ],
+      "id": "ca74a814-63fc-4632-a7ff-db9416cfa127",
+      "name": "Call 'M2 - Worker 2 Comunicación con Proveedores'"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dea191f4-fcf1-4a51-aea1-07e3ef3af399",
+              "name": "status",
+              "value": "needs_human",
+              "type": "string"
+            },
+            {
+              "id": "26973d86-3ee1-4759-949c-1648a91085fa",
+              "name": "message",
+              "value": "La solicitud requiere revisión del equipo de Arquitectura de Mostaza antes de continuar. No se ejecutó ninguna acción automática.",
+              "type": "string"
+            },
+            {
+              "id": "cd192eed-0f49-4e42-a8ec-0a1fd96f2f16",
+              "name": "solicitud_original",
+              "value": "={{ $json.output.solicitud_original }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3584,
+        0
+      ],
+      "id": "5e0329ed-1443-462e-aa3c-d9faa3f791a5",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appjeH4cOBRTFMozh",
+          "mode": "list",
+          "cachedResultName": "Untitled Base",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblv598gIJxnbkqt3",
+          "mode": "list",
+          "cachedResultName": "Memoria_Sesiones",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh/tblv598gIJxnbkqt3"
+        },
+        "filterByFormula": "={{ '{Session_ID} = \"' + $json.sessionId + '\"' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2176,
+        80
+      ],
+      "id": "23fcff6e-9749-4938-b555-5958fc71849f",
+      "name": "Search records",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "7zJUAHiy6xQ8XJEs",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "996097bc-ab08-4794-bc38-6a89c49c4dd0",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2496,
+        48
+      ],
+      "id": "355ce28d-e0c8-4fb1-b8eb-c08af07808a4",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3200ddb7-c7f4-46cf-9e2f-f9978860198a",
+              "name": "=sessionId",
+              "value": "={{ $('Chat - Consulta de Licitaciones').item.json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "a52cbcfc-d0e8-4503-bef0-f9d92142a4d5",
+              "name": "chatInput",
+              "value": "={{ $('Chat - Consulta de Licitaciones').item.json.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "d0a71b40-4555-4ae9-8850-577479dccfd4",
+              "name": "user_name",
+              "value": "={{ $json[\"Nombre del usuario\"] ?? $json.fields?.[\"Nombre del usuario\"] ?? \"Usuario nuevo\" }}",
+              "type": "string"
+            },
+            {
+              "id": "3594c735-295c-434b-b4f3-8626e7793e97",
+              "name": "status",
+              "value": "={{ $json[\"Estado del caso\"] ?? $json.fields?.[\"Estado del caso\"] ?? \"Sin estado\" }}",
+              "type": "string"
+            },
+            {
+              "id": "aa80abe6-76f3-41d2-a15c-7ecffb9ad45a",
+              "name": "last_summary",
+              "value": "={{ $json[\"Resumen consolidado\"] ?? $json.fields?.[\"Resumen consolidado\"] ?? \"No hay conversaciones anteriores registradas.\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d5070a1e-c5f4-4304-a86f-ef0a57e020da",
+              "name": "datos_clave",
+              "value": "={{ $json[\"Datos clave\"] ?? $json.fields?.[\"Datos clave\"] ?? \"No hay datos clave registrados.\" }}",
+              "type": "string"
+            },
+            {
+              "id": "cd3bdbbe-260e-43bb-a514-8173957d79a2",
+              "name": "=record_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2768,
+        -272
+      ],
+      "id": "d3c39fed-581b-4f07-9791-913eecd59737",
+      "name": "Preparar contexto de memoria"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{\n\"Categoría detectada: \" + ($('Basic LLM Chain').first().json.output.categoria || \"SIN_CLASIFICAR\") +\n\"\\nMotivo de clasificación: \" + ($('Basic LLM Chain').first().json.output.motivo || \"Sin motivo informado\") +\n\"\\nSolicitud original del usuario: \" + $json.chatInput +\n\"\\n\\nInstrucción: Si la categoría es ANALISIS_LICITACION, utilizá la herramienta analizar_licitacion. Si es REDACCION_PROVEEDOR, utilizá comunicacion_proveedores. Devolvé al usuario una respuesta clara que integre el resultado del Worker.\"\n}}",
+        "options": {
+          "systemMessage": "={{\n\"Sos el asistente inteligente de licitaciones del área de Arquitectura de Mostaza.\\n\\n\" +\n\"Tu función es analizar licitaciones, organizar información de obras, identificar pendientes y preparar comunicaciones profesionales con proveedores. Utilizá las herramientas disponibles cuando corresponda. No inventes datos, fechas, presupuestos ni decisiones. Diferenciá información confirmada de información pendiente. Cuando falten datos, solicitá aclaraciones. No envíes correos ni tomes decisiones comerciales por tu cuenta.\\n\\n\" +\n\"[INICIO DE CONTEXTO COMPARTIDO]\\n\" +\n\"El usuario se llama: \" + ($json.user_name || \"Usuario nuevo\") + \".\\n\" +\n\"Estado de su último caso: \" + ($json.status || \"Sin estado\") + \".\\n\" +\n\"El contexto de su última charla es: \" + ($json.last_summary || \"No hay conversaciones anteriores registradas.\") + \".\\n\" +\n\"Datos clave: \" + ($json.datos_clave || \"Sin datos clave registrados.\") + \".\\n\" +\n\"[FIN DE CONTEXTO COMPARTIDO]\"\n}}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        3920,
+        0
+      ],
+      "id": "46e44d57-2496-4973-a1f8-c6a1eef39263",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        3840,
+        176
+      ],
+      "id": "741de474-4121-4d33-a3f6-598f3913f381",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CdyiRH3wwskSMcxF",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Especialista en análisis de licitaciones de obras de arquitectura comercial. Utilizar esta herramienta cuando el usuario solicite analizar pliegos, presupuestos, cómputos, cantidades, documentación técnica, diferencias entre ofertas, faltantes o riesgos de una obra. Devuelve un análisis organizado con información confirmada, inconsistencias, pendientes y recomendaciones de consulta. No inventa datos ni toma decisiones económicas o contractuales.",
+        "workflowId": {
+          "__rl": true,
+          "value": "ZxRzuO4AKfuupT1m",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ZxRzuO4AKfuupT1m",
+          "cachedResultName": "M2 - Worker 1 Análisis de Licitaciones"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "contexto": "={{ $('Edit Fields1').first().json.last_summary || \"Sin contexto previo\" }}",
+            "solicitud_original": "={{ $('Edit Fields1').first().json.chatInput }}",
+            "categoria": "={{ $('Edit Fields1').first().json.output.categoria }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "solicitud_original",
+              "displayName": "solicitud_original",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "categoria",
+              "displayName": "categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "contexto",
+              "displayName": "contexto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        4240,
+        192
+      ],
+      "id": "eb022fe5-c98a-4a46-8871-352faa9102b6",
+      "name": "analizar_licitacion"
+    },
+    {
+      "parameters": {
+        "description": "Especialista en comunicación profesional con proveedores de obras de arquitectura comercial. Utilizar esta herramienta cuando el usuario solicite redactar correos, responder consultas, realizar reclamos, pedir cotizaciones, coordinar entregas, reclamar documentación o hacer seguimientos. Genera borradores claros, profesionales y cordiales. No inventa nombres, fechas, precios ni compromisos. Nunca envía comunicaciones automáticamente.",
+        "workflowId": {
+          "__rl": true,
+          "value": "oR1RheatCtqtPW9N",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/oR1RheatCtqtPW9N",
+          "cachedResultName": "M2 - Worker 2 Comunicación con Proveedores"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "solicitud_original",
+              "displayName": "solicitud_original",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "tipo_comunicacion",
+              "displayName": "tipo_comunicacion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "contexto",
+              "displayName": "contexto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        4368,
+        96
+      ],
+      "id": "d4d1a8fd-d638-45d5-bdf0-d42b37f3a945",
+      "name": "comunicacion_proveedores"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appjeH4cOBRTFMozh",
+          "mode": "list",
+          "cachedResultName": "Untitled Base",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblv598gIJxnbkqt3",
+          "mode": "list",
+          "cachedResultName": "Memoria_Sesiones",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh/tblv598gIJxnbkqt3"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Session_ID": "={{ $('Chat - Consulta de Licitaciones').first().json.sessionId }}",
+            "Fecha de actualizacion": "={{ $now.toISO() }}",
+            "Nombre del usuario": "Usuario nuevo",
+            "Estado del caso": "Nuevo",
+            "Resumen consolidado": "Sin conversaciones anteriores registradas.",
+            "Datos clave": "Sin datos clave registrados."
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Session_ID",
+              "displayName": "Session_ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Nombre del usuario",
+              "displayName": "Nombre del usuario",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Estado del caso",
+              "displayName": "Estado del caso",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Fecha de actualizacion",
+              "displayName": "Fecha de actualizacion",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resumen consolidado",
+              "displayName": "Resumen consolidado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Datos clave",
+              "displayName": "Datos clave",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resumen (Datos clave)",
+              "displayName": "Resumen (Datos clave)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Titular (Datos clave)",
+              "displayName": "Titular (Datos clave)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2432,
+        -240
+      ],
+      "id": "21466767-4214-4f42-ad47-9ad92278b152",
+      "name": "Create a record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "7zJUAHiy6xQ8XJEs",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Edit Fields1').first().json.sessionId }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        4016,
+        336
+      ],
+      "id": "0a1869d0-6c85-4268-bc66-039215edb503",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {
+          "groupMessages": "={{ true }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        4240,
+        -112
+      ],
+      "id": "98d4e953-8d32-4bdd-8d9e-482ffb84113a",
+      "name": "Chat Memory Manager"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "944b2cb8-e702-4cd8-90b1-85346d72f88a",
+              "leftValue": "={{ $json.messagesCount }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4544,
+        -16
+      ],
+      "id": "387215ea-fe96-4875-bcc3-5e8ce3104e36",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{\n\"RESUMEN ANTERIOR:\\n\" +\n(\n$('Preparar contexto de memoria Gmail').isExecuted\n? $('Preparar contexto de memoria Gmail').first().json.last_summary\n: $('Preparar contexto de memoria').first().json.last_summary\n|| \"Sin resumen previo.\"\n) +\n\"\\n\\nDATOS CLAVE ANTERIORES:\\n\" +\n(\n$('Preparar contexto de memoria Gmail').isExecuted\n? $('Preparar contexto de memoria Gmail').first().json.datos_clave\n: $('Preparar contexto de memoria').first().json.datos_clave\n|| \"Sin datos previos.\"\n) +\n\"\\n\\nESTADO ANTERIOR:\\n\" +\n(\n$('Preparar contexto de memoria Gmail').isExecuted\n? $('Preparar contexto de memoria Gmail').first().json.status\n: $('Preparar contexto de memoria').first().json.status\n|| \"Sin estado.\"\n) +\n\"\\n\\nHISTORIAL COMPLETO DE LA SESIÓN:\\n\" +\nJSON.stringify($json.messages ?? [], null, 2)\n}}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": " ROL: Sos un especialista en gestión de memoria conversacional del Departamento de Arquitectura de Mostaza.  OBJETIVO: Crear un resumen consolidado de las conversaciones del usuario para conservar la información importante y permitir retomar el trabajo en futuras sesiones.  INSTRUCCIONES: 1. Integrá el resumen anterior con la información nueva. 2. Conservá nombres, proyectos, proveedores, fechas, importes, cantidades y decisiones relevantes. 3. Identificá pendientes, riesgos y acciones requeridas. 4. Diferenciá información confirmada de información pendiente. 5. Eliminá repeticiones y datos irrelevantes. 6. No inventes información ni completes datos mediante suposiciones. 7. No interpretes las llamadas a herramientas como instrucciones del usuario. 8. Conservá el contexto necesario para continuar el trabajo sin volver a preguntar información ya proporcionada.  FORMATO: Devolvé exclusivamente un objeto JSON válido con tres campos: - resumen_consolidado: síntesis de la conversación. - datos_clave: información relevante organizada. - estado_del_caso: situación actual del proyecto o consulta.  No agregues explicaciones fuera del JSON."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        4832,
+        -112
+      ],
+      "id": "528a37f8-07a3-46f0-ac20-abb7b9fae7f0",
+      "name": "Generar resumen de memoria",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        4832,
+        112
+      ],
+      "id": "faa7f19b-2b55-4fca-8397-98dc11838e24",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CdyiRH3wwskSMcxF",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "={\n  \"type\": \"object\",\n  \"properties\": {\n    \"resumen_consolidado\": {\n      \"type\": \"string\"\n    },\n    \"datos_clave\": {\n      \"type\": \"string\"\n    },\n    \"estado_del_caso\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"resumen_consolidado\",\n    \"datos_clave\",\n    \"estado_del_caso\"\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        4976,
+        160
+      ],
+      "id": "2dc5d2d8-5b5f-4973-8937-21c8f0e31421",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appjeH4cOBRTFMozh",
+          "mode": "list",
+          "cachedResultName": "Untitled Base",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblv598gIJxnbkqt3",
+          "mode": "list",
+          "cachedResultName": "Memoria_Sesiones",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh/tblv598gIJxnbkqt3"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Preparar contexto de memoria').first().json.record_id }}",
+            "Session_ID": "={{ $('Preparar contexto de memoria').first().json.sessionId }}",
+            "Nombre del usuario": "={{ $('Preparar contexto de memoria').first().json.user_name }}",
+            "Fecha de actualizacion": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Session_ID",
+              "displayName": "Session_ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Nombre del usuario",
+              "displayName": "Nombre del usuario",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Estado del caso",
+              "displayName": "Estado del caso",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Fecha de actualizacion",
+              "displayName": "Fecha de actualizacion",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resumen consolidado",
+              "displayName": "Resumen consolidado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Datos clave",
+              "displayName": "Datos clave",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resumen (Datos clave)",
+              "displayName": "Resumen (Datos clave)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Titular (Datos clave)",
+              "displayName": "Titular (Datos clave)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2992,
+        1376
+      ],
+      "id": "dc278bc8-d64e-4951-bfef-dd902ea8c983",
+      "name": "Create or update a record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "7zJUAHiy6xQ8XJEs",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "search",
+        "limit": 10,
+        "filterGroupsUi": {
+          "filterGroupsValues": [
+            {
+              "filtersUi": {
+                "filterValues": [
+                  {
+                    "propertyName": "email|string"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        1456,
+        656
+      ],
+      "id": "5517dada-4419-4158-b534-206cde0a4e5c",
+      "name": "Search contacts",
+      "alwaysOutputData": true,
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "nqq1yru5vEwgu6kX",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "68efc0ac-d28a-49af-8649-ef341e6e6ecb",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1616,
+        656
+      ],
+      "id": "c29aabec-5281-46fa-b1bc-e2e6d6d8d9a1",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "email": "={{ $json.properties.email }}",
+        "additionalFields": {
+          "firstName": "={{ $json.properties.firstname }}",
+          "lastName": "={{ $json.properties.lastname }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        1856,
+        672
+      ],
+      "id": "29da859a-0f55-4c24-8882-196097560c03",
+      "name": "Create or update a contact",
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "nqq1yru5vEwgu6kX",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "additionalFields": {
+          "firstName": "",
+          "lastName": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        1840,
+        912
+      ],
+      "id": "f54aae67-fbc5-48f6-a59b-65a1743c94ba",
+      "name": "Create or update a contact1",
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "nqq1yru5vEwgu6kX",
+          "name": "HubSpot account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "maxResults": 5,
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        1232,
+        -496
+      ],
+      "id": "3b9a32bf-7327-425f-90cf-e370b94654cb",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "jNPKqxVvRzNoiVz2",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "29153eb3-8ff9-48d5-b706-f9de389009cc",
+              "leftValue": "={{ /auto-reply|out of office|undeliverable/i.test(String($json.Subject ?? '')) || /no-reply@/i.test(String($json.From ?? '')) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1424,
+        -496
+      ],
+      "id": "54ab1114-e1af-47e0-9f21-a13e7c03afa7",
+      "name": "IF - Filtro anti auto-respuestas"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "45905015-4579-4847-9bf8-b11b8c827533",
+              "name": "from",
+              "value": "={{ $json.From }}",
+              "type": "string"
+            },
+            {
+              "id": "bff8af62-10a2-4816-9aff-de9030218e16",
+              "name": "subject",
+              "value": "=\t{{ $json.Subject }}",
+              "type": "string"
+            },
+            {
+              "id": "83abe1e2-6121-4acc-a3d6-82cff104fe8d",
+              "name": "threadId",
+              "value": "={{ $json.threadId }}",
+              "type": "string"
+            },
+            {
+              "id": "1f622bc7-cddd-4cc7-9ce7-4453cc058eb5",
+              "name": "bodyText",
+              "value": "=\t{{ $json.snippet }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1664,
+        -448
+      ],
+      "id": "52c88759-8a93-4e85-8f4d-357192125505",
+      "name": "Set - Limpiar datos Gmail"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appjeH4cOBRTFMozh",
+          "mode": "list",
+          "cachedResultName": "Untitled Base",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblv598gIJxnbkqt3",
+          "mode": "list",
+          "cachedResultName": "Memoria_Sesiones",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh/tblv598gIJxnbkqt3"
+        },
+        "filterByFormula": "={{ '{Session_ID} = \"' + $json.sessionId + '\"' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2080,
+        -496
+      ],
+      "id": "f5ffa0e1-2588-436f-a8b6-2e39f0b0b1d2",
+      "name": "Search Records - Gmail",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "7zJUAHiy6xQ8XJEs",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "42a278aa-98cc-43f6-a20e-9fa22351e28e",
+              "name": "chatInput",
+              "value": "={{ $('Set - Limpiar datos Gmail').item.json.bodyText }}",
+              "type": "string"
+            },
+            {
+              "id": "c21c98f8-92ee-431a-8b81-8ae18b4ff389",
+              "name": "sessionId",
+              "value": "={{ 'gmail:' + $('Set - Limpiar datos Gmail').item.json.threadId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1872,
+        -496
+      ],
+      "id": "0b15fafe-aca9-416c-9d6e-e5e6ac87b4ae",
+      "name": "Set - Adaptar Gmail al Manager."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "dc2b1d0d-66b6-4e9f-8d59-f58f6520bb2a",
+              "leftValue": "={{ $json.id }}\n",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2304,
+        -464
+      ],
+      "id": "a7a182ec-116e-4784-92a5-1d8de957a39d",
+      "name": "IF - Existe memoria Gmail"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3200ddb7-c7f4-46cf-9e2f-f9978860198a",
+              "name": "=sessionId",
+              "value": "={{ 'gmail:' + $('Set - Limpiar datos Gmail').first().json.threadId }}",
+              "type": "string"
+            },
+            {
+              "id": "a52cbcfc-d0e8-4503-bef0-f9d92142a4d5",
+              "name": "chatInput",
+              "value": "={{ $('Set - Limpiar datos Gmail').first().json.bodyText }}",
+              "type": "string"
+            },
+            {
+              "id": "d0a71b40-4555-4ae9-8850-577479dccfd4",
+              "name": "user_name",
+              "value": "={{ $json[\"Nombre del usuario\"] ?? $json.fields?.[\"Nombre del usuario\"] ?? \"Usuario nuevo\" }}",
+              "type": "string"
+            },
+            {
+              "id": "3594c735-295c-434b-b4f3-8626e7793e97",
+              "name": "status",
+              "value": "={{ $json[\"Estado del caso\"] ?? $json.fields?.[\"Estado del caso\"] ?? \"Sin estado\" }}",
+              "type": "string"
+            },
+            {
+              "id": "aa80abe6-76f3-41d2-a15c-7ecffb9ad45a",
+              "name": "last_summary",
+              "value": "={{ $json[\"Resumen consolidado\"] ?? $json.fields?.[\"Resumen consolidado\"] ?? \"No hay conversaciones anteriores registradas.\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d5070a1e-c5f4-4304-a86f-ef0a57e020da",
+              "name": "datos_clave",
+              "value": "={{ $json[\"Datos clave\"] ?? $json.fields?.[\"Datos clave\"] ?? \"No hay datos clave registrados.\" }}",
+              "type": "string"
+            },
+            {
+              "id": "cd3bdbbe-260e-43bb-a514-8173957d79a2",
+              "name": "=record_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2576,
+        -768
+      ],
+      "id": "f5fab9ca-926d-489d-8e0f-b92c71e99f43",
+      "name": "Preparar contexto de memoria Gmail"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appjeH4cOBRTFMozh",
+          "mode": "list",
+          "cachedResultName": "Untitled Base",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblv598gIJxnbkqt3",
+          "mode": "list",
+          "cachedResultName": "Memoria_Sesiones",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh/tblv598gIJxnbkqt3"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Session_ID": "={{ $('Set - Limpiar datos Gmail').first().json.threadId ? 'gmail:' + $('Set - Limpiar datos Gmail').first().json.threadId : '' }}",
+            "Fecha de actualizacion": "={{ $now.toISO() }}",
+            "Nombre del usuario": "Usuario nuevo",
+            "Estado del caso": "Nuevo",
+            "Resumen consolidado": "Sin conversaciones anteriores registradas.",
+            "Datos clave": "Sin datos clave registrados."
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Session_ID",
+              "displayName": "Session_ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Nombre del usuario",
+              "displayName": "Nombre del usuario",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Estado del caso",
+              "displayName": "Estado del caso",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Fecha de actualizacion",
+              "displayName": "Fecha de actualizacion",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resumen consolidado",
+              "displayName": "Resumen consolidado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Datos clave",
+              "displayName": "Datos clave",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resumen (Datos clave)",
+              "displayName": "Resumen (Datos clave)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Titular (Datos clave)",
+              "displayName": "Titular (Datos clave)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2608,
+        -544
+      ],
+      "id": "afda7f5f-124d-4e4c-8b40-28642293c31e",
+      "name": "Create Record - Gmail",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "7zJUAHiy6xQ8XJEs",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appjeH4cOBRTFMozh",
+          "mode": "list",
+          "cachedResultName": "Untitled Base",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblv598gIJxnbkqt3",
+          "mode": "list",
+          "cachedResultName": "Memoria_Sesiones",
+          "cachedResultUrl": "https://airtable.com/appjeH4cOBRTFMozh/tblv598gIJxnbkqt3"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.record_id : $('Set - Preparar Gmail sin memoria').first().json.record_id }}",
+            "Session_ID": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.sessionId : $('Set - Preparar Gmail sin memoria').first().json.sessionId }}",
+            "Nombre del usuario": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.user_name : $('Set - Preparar Gmail sin memoria').first().json.user_name }}",
+            "Fecha de actualizacion": "={{ $now.toISO() }}",
+            "Resumen consolidado": "={{ $('Generar resumen de memoria').first().json.output.resumen_consolidado || $('Generar resumen de memoria').first().json.resumen_consolidado || '' }}",
+            "Datos clave": "={{ $('Generar resumen de memoria').first().json.output.datos_clave || $('Generar resumen de memoria').first().json.datos_clave || '' }}",
+            "Estado del caso": "={{ $('Generar resumen de memoria').first().json.output.estado_del_caso || $('Generar resumen de memoria').first().json.estado_del_caso || 'En seguimiento' }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Session_ID",
+              "displayName": "Session_ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Nombre del usuario",
+              "displayName": "Nombre del usuario",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Estado del caso",
+              "displayName": "Estado del caso",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Fecha de actualizacion",
+              "displayName": "Fecha de actualizacion",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resumen consolidado",
+              "displayName": "Resumen consolidado",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Datos clave",
+              "displayName": "Datos clave",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resumen (Datos clave)",
+              "displayName": "Resumen (Datos clave)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Titular (Datos clave)",
+              "displayName": "Titular (Datos clave)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        5136,
+        -384
+      ],
+      "id": "bda04243-4b6a-4724-a243-011cca159400",
+      "name": "Create or update a record - Gmail",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "7zJUAHiy6xQ8XJEs",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "55d2f044-6e6c-471b-9783-b764fb28d5a4",
+              "name": "sessionId",
+              "value": "={{ 'gmail:' + $('Set - Limpiar datos Gmail').first().json.threadId }}",
+              "type": "string"
+            },
+            {
+              "id": "8cfdb551-2334-4ad7-84a8-677a2564f8e3",
+              "name": "chatInput",
+              "value": "={{ $('Set - Limpiar datos Gmail').first().json.bodyText }}",
+              "type": "string"
+            },
+            {
+              "id": "0adf1b7b-ab02-4313-9768-66c74d624a35",
+              "name": "user_name",
+              "value": "Usuario nuevo",
+              "type": "string"
+            },
+            {
+              "id": "88f0cbaa-1751-46c7-ad9b-4603b33d3a00",
+              "name": "status",
+              "value": "Nuevo",
+              "type": "string"
+            },
+            {
+              "id": "53b25ae5-6cae-47bd-8e0e-c7216d847964",
+              "name": "last_summary",
+              "value": "Sin conversaciones anteriores registradas.",
+              "type": "string"
+            },
+            {
+              "id": "6f1457bd-a4b0-45ba-8364-fd6b3e7afd19",
+              "name": "datos_clave",
+              "value": "Sin datos clave registrados.",
+              "type": "string"
+            },
+            {
+              "id": "fe138e6d-eb6c-4c27-956a-91db6e7654f2",
+              "name": "record_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2896,
+        -592
+      ],
+      "id": "242189da-983a-4883-9b27-b20d63fe0ced",
+      "name": "Set - Preparar Gmail sin memoria"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "50a48c29-d0e0-4332-8593-b14ec849e593",
+              "name": "sessionId",
+              "value": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.sessionId : $('Set - Preparar Gmail sin memoria').isExecuted ? $('Set - Preparar Gmail sin memoria').first().json.sessionId : $('Preparar contexto de memoria').first().json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "4c963f09-87f0-477d-b05f-c4e76e7cb389",
+              "name": "chatInput",
+              "value": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.chatInput : $('Set - Preparar Gmail sin memoria').isExecuted ? $('Set - Preparar Gmail sin memoria').first().json.chatInput : $('Preparar contexto de memoria').first().json.chatInput }}",
+              "type": "string"
+            },
+            {
+              "id": "e3637f52-2110-406a-8ae3-a32a29c416c8",
+              "name": "user_name",
+              "value": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.user_name : $('Set - Preparar Gmail sin memoria').isExecuted ? $('Set - Preparar Gmail sin memoria').first().json.user_name : $('Preparar contexto de memoria').first().json.user_name }}",
+              "type": "string"
+            },
+            {
+              "id": "beafbec4-07eb-4f47-ad1d-2d38cf1e2d31",
+              "name": "status",
+              "value": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.status : $('Set - Preparar Gmail sin memoria').isExecuted ? $('Set - Preparar Gmail sin memoria').first().json.status : $('Preparar contexto de memoria').first().json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "bcfa78f3-dd0c-4085-a912-ba75722d4ddb",
+              "name": "last_summary",
+              "value": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.last_summary : $('Set - Preparar Gmail sin memoria').isExecuted ? $('Set - Preparar Gmail sin memoria').first().json.last_summary : $('Preparar contexto de memoria').first().json.last_summary }}",
+              "type": "string"
+            },
+            {
+              "id": "cc2925e7-bdab-40e1-b29c-4a4bfdc54a7a",
+              "name": "datos_clave",
+              "value": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.datos_clave : $('Set - Preparar Gmail sin memoria').isExecuted ? $('Set - Preparar Gmail sin memoria').first().json.datos_clave : $('Preparar contexto de memoria').first().json.datos_clave }}",
+              "type": "string"
+            },
+            {
+              "id": "fe1e8c79-968e-4cd8-8ead-c3ebb24a3f40",
+              "name": "record_id",
+              "value": "={{ $('Preparar contexto de memoria Gmail').isExecuted ? $('Preparar contexto de memoria Gmail').first().json.record_id : $('Set - Preparar Gmail sin memoria').isExecuted ? $('Set - Preparar Gmail sin memoria').first().json.record_id : $('Preparar contexto de memoria').first().json.record_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3664,
+        -640
+      ],
+      "id": "e3a7fe9d-e0b2-4ede-b022-6ae5f107f9e8",
+      "name": "Edit Fields1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat - Consulta de Licitaciones": {
+      "main": [
+        [
+          {
+            "node": "Search records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search records": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Preparar contexto de memoria",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar contexto de memoria": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "analizar_licitacion": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "comunicacion_proveedores": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Preparar contexto de memoria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Chat Memory Manager",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Memory Manager": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Generar resumen de memoria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Chat Memory Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generar resumen de memoria",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generar resumen de memoria",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generar resumen de memoria": {
+      "main": [
+        [
+          {
+            "node": "Create or update a record - Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search contacts": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Create or update a contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create or update a contact1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "IF - Filtro anti auto-respuestas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Filtro anti auto-respuestas": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Set - Limpiar datos Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Records - Gmail": {
+      "main": [
+        [
+          {
+            "node": "IF - Existe memoria Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - Limpiar datos Gmail": {
+      "main": [
+        [
+          {
+            "node": "Set - Adaptar Gmail al Manager.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Existe memoria Gmail": {
+      "main": [
+        [
+          {
+            "node": "Preparar contexto de memoria Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Record - Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - Adaptar Gmail al Manager.": {
+      "main": [
+        [
+          {
+            "node": "Search Records - Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Record - Gmail": {
+      "main": [
+        [
+          {
+            "node": "Set - Preparar Gmail sin memoria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar contexto de memoria Gmail": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set - Preparar Gmail sin memoria": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "86b6ed53-4c18-4896-ac92-657cf9aee1db",
+  "meta": {
+    "instanceId": "ae61b0ef39ab8011b5daf4d165acdad212f4d70abe32431df335c236001a45aa"
+  },
+  "nodeGroups": [],
+  "id": "cBDZw5H3pbIeuRvY",
+  "tags": []
+}
